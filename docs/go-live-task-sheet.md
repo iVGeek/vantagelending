@@ -47,20 +47,35 @@ Auto-deploys on every push to `main`. HTTPS handled by Render.
 | 3.1 | Full build passes on Render after each change | Developer | Done | Last build: 38 pages, no errors |
 | 3.2 | Verify canonical URLs and sitemap point to correct domain | Developer | Done | `vantagelending.onrender.com` |
 | 3.3 | Smoke-test calculators, glossary search, Apply wizard, investor gate | Developer | Done | Last smoke test passed |
-| 3.4 | Final content review with client before announcing go-live | Client + developer | Open | After items 1.1–1.6 are settled |
+| 3.4 | Final content review with client before announcing go-live | Client + developer | Open | After items 1.1–1.6 and 4.1–4.8 are settled |
+
+### 4. Regulatory review (solicitor) — not legal advice
+Items below need review by qualified counsel in the relevant jurisdictions. This checklist is administrative only; it does not constitute legal advice or a compliance sign-off.
+
+| # | Task | Owner | Status | Notes |
+|---|------|-------|--------|-------|
+| 4.1 | UK law review — FCA perimeter, financial promotions, whether authorisation is required for the lending model | UK solicitor | Open | Business plan assumes no FCA authorisation because no client money is held — solicitor to confirm per product |
+| 4.2 | UAE law review — onshore financial promotion and lending rules applicable to the site and model | UAE solicitor | Open | Required if the site targets or is accessible from UAE |
+| 4.3 | DIFC Category 3a licence review — whether the model falls within or outside the licence, and what the licence requires of the website | DIFC solicitor | Open | Client specifically asked for this to be checked properly |
+| 4.4 | Investor promotion rules — whether "private corporate investors only" copy and the investor gate are sufficient for each jurisdiction | Relevant solicitor | Open | Blocks public investor-facing promotion |
+| 4.5 | Risk banner wording — current banner says investments are not FSCS-protected; confirm it meets each jurisdiction's requirements | Relevant solicitor | Open | Currently live but unconfirmed |
+| 4.6 | Regulatory footer disclosure — currently `[Regulatory disclosure to be supplied by solicitors.]` | Relevant solicitor | Open | Placeholder must be replaced before go-live |
+| 4.7 | Terms, Privacy, Complaints, Cookies — all currently `[To be supplied by solicitors.]` | Relevant solicitor | Open | Placeholder must be replaced before go-live |
+| 4.8 | Product-by-product regulatory position — FCA/restricted/unregulated status per product | Relevant solicitor | Open | Required for About, Legal and product pages |
 
 ---
 
 ## Blockers / open decisions
 - **No CRM/email endpoint supplied** — forms cannot be wired until client chooses a tool.
-- **No solicitor sign-off yet** — regulatory wording and server-side gate wording outstanding.
+- **No solicitor sign-off yet** — UK, UAE and DIFC Category 3a regulatory review outstanding; regulatory wording and server-side gate wording outstanding.
 - **Dependency alerts** — 3 GitHub alerts (1 high, 1 moderate, 1 low). Upgrade attempted and reverted due to blocked native binding on local machine. See `docs/internal-dependency-notes.md`.
 
 ## Definition of done for go-live
 - [ ] Final name applied across site
 - [ ] Real company details replace placeholders
 - [ ] Real rates and stats confirmed, placeholder labels removed
-- [ ] Solicitor-approved legal/regulatory wording live
+- [ ] Solicitor-approved legal/regulatory wording live (Terms, Privacy, Complaints, Cookies, footer disclosure)
+- [ ] UK, UAE and DIFC Category 3a regulatory review completed by qualified counsel
 - [ ] All forms connected to CRM/email endpoint and tested
 - [ ] Analytics connected
 - [ ] Investor gate enforced server-side with solicitor-approved wording
