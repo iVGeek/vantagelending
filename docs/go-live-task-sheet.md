@@ -62,12 +62,20 @@ Items below need review by qualified counsel in the relevant jurisdictions. This
 | 4.6 | Regulatory footer disclosure — currently `[Regulatory disclosure to be supplied by solicitors.]` | Relevant solicitor | Open | Placeholder must be replaced before go-live |
 | 4.7 | Terms, Privacy, Complaints, Cookies — all currently `[To be supplied by solicitors.]` | Relevant solicitor | Open | Placeholder must be replaced before go-live |
 | 4.8 | Product-by-product regulatory position — FCA/restricted/unregulated status per product | Relevant solicitor | Open | Required for About, Legal and product pages |
+| 4.9 | **DIFC licence scope** — confirm what Category 3A actually authorises. DFSA PIB 1.3.3 defines 3A as Dealing in Investments as Agent or Operating an ATS. Lending is Category 2; arranging credit and crowdfunding are Category 4 | DIFC solicitor | Open — **blocking** | See `docs/regulatory-comparison.md` §3.3. If 3A does not cover the model, a licence variation is required before launch |
+| 4.10 | **UAE mainland model fit** — CBUAE C 7/2020 only authorises the "pricing platform" model with third-party lenders; it has no provision for own-capital lending or funding lines | UAE solicitor | Open — **blocking** | See §3.2. If a UAE lending arm is planned, Finance Companies Regulation applies, not C 7/2020 |
+| 4.11 | **ADGM option** — assess Operating a Private Financing Platform (FSMR s.73E) plus Providing Credit (Sch 1 Ch 7) as an alternative to DIFC | ADGM counsel | Open | See §3.4. Only regime with a permission built for this model |
+| 4.12 | **Funding-model decision** — own capital vs third-party investors vs forward-flow. The regulatory answer differs for each, so the disclosure sentence cannot be drafted until this is fixed | Client + counsel | Open — **blocking** | See §3.1 UK table and §7 |
+| 4.13 | Prescribed regulator disclosure wording — DFSA GEN 6.4.2 requires the exact phrase "Regulated by the DFSA" on websites; ADGM FSMR s.20 prohibits holding out as authorised | Relevant solicitor | Open | Replaces the footer placeholder |
+| 4.14 | Website disclosure schedule — map site pages to ADGM COBS 18.5.1(a)–(l) and CBUAE C 7/2020 Appendix 3 | Relevant solicitor + developer | Open | Full list at `docs/regulatory-comparison.md` §4.2 |
 
 ---
 
 ## Blockers / open decisions
 - **No CRM/email endpoint supplied** — forms cannot be wired until client chooses a tool.
-- **No solicitor sign-off yet** — UK, UAE and DIFC Category 3a regulatory review outstanding; regulatory wording and server-side gate wording outstanding.
+- **No solicitor sign-off yet** — UK, UAE and DIFC regulatory review outstanding; regulatory wording and server-side gate wording outstanding.
+- **DIFC licence scope unresolved (task 4.9)** — Category 3A appears not to authorise lending, arranging credit or crowdfunding. Confirm before any regulatory claim goes live.
+- **Funding model undecided (task 4.12)** — own capital, third-party investors and wholesale funding lines each produce a different regulatory answer, so the disclosure wording cannot be drafted.
 - **Dependency alerts** — 3 GitHub alerts (1 high, 1 moderate, 1 low). Upgrade attempted and reverted due to blocked native binding on local machine. See `docs/internal-dependency-notes.md`.
 
 ## Definition of done for go-live
@@ -75,7 +83,9 @@ Items below need review by qualified counsel in the relevant jurisdictions. This
 - [ ] Real company details replace placeholders
 - [ ] Real rates and stats confirmed, placeholder labels removed
 - [ ] Solicitor-approved legal/regulatory wording live (Terms, Privacy, Complaints, Cookies, footer disclosure)
-- [ ] UK, UAE and DIFC Category 3a regulatory review completed by qualified counsel
+- [ ] UK, UAE and DIFC regulatory review completed by qualified counsel
+- [ ] DIFC licence scope confirmed (Category 3A vs 2 vs 4) and any variation granted
+- [ ] Funding model fixed and the corresponding licence determined
 - [ ] All forms connected to CRM/email endpoint and tested
 - [ ] Analytics connected
 - [ ] Investor gate enforced server-side with solicitor-approved wording
