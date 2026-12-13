@@ -1,5 +1,5 @@
 ---
-import { BRAND } from '../data/client-site.mjs';
+import { BRAND, PRELAUNCH } from '../data/client-site.mjs';
 
 const path = Astro.url.pathname;
 const active = (href) =>
@@ -24,11 +24,12 @@ const active = (href) =>
     <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav class="nav" id="nav" aria-label="Main">
       <a href="/products/" {...active('/products/')}>Borrow</a>
-      <a href="/rates/" {...active('/rates/')}>Rates</a>
-      <a href="/invest/" {...active('/invest/')}>Invest</a>
+      {!PRELAUNCH && <a href="/rates/" {...active('/rates/')}>Rates</a>}
+      {!PRELAUNCH && <a href="/invest/" {...active('/invest/')}>Invest</a>}
       <a href="/learn/" {...active('/learn/')}>Learn</a>
       <a href="/about/" {...active('/about/')}>Company</a>
-      <a class="btn" href="/apply/">Apply</a>
+      <a href="/contact/" {...active('/contact/')}>Contact</a>
+      {!PRELAUNCH && <a class="btn" href="/apply/">Apply</a>}
     </nav>
   </div>
 </header>

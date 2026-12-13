@@ -1,5 +1,5 @@
 ---
-import { BRAND, CONUM, PHONE, EMAIL, ICO } from '../data/client-site.mjs';
+import { BRAND, CONUM, PHONE, EMAIL, ICO, PRELAUNCH } from '../data/client-site.mjs';
 ---
 
 <footer class="band">
@@ -8,22 +8,24 @@ import { BRAND, CONUM, PHONE, EMAIL, ICO } from '../data/client-site.mjs';
       <div>
         <h4>Borrow</h4>
         <a href="/products/">All products</a>
-        <a href="/rates/">Rates and fees</a>
+        {!PRELAUNCH && <a href="/rates/">Rates and fees</a>}
         <a href="/compare/">Compare</a>
         <a href="/eligibility/">Eligibility and exclusions</a>
         <a href="/documents/">Document checklist</a>
         <a href="/faqs/">FAQs</a>
         <a href="/apply/">Apply</a>
       </div>
-      <div>
-        <h4>Invest</h4>
-        <a href="/invest/">Overview</a>
-        <a href="/invest/how-it-works/">How it works</a>
-        <a href="/invest/deals/">Example facilities</a>
-        <a href="/invest/calculator/">Return calculator</a>
-        <a href="/invest/eligibility/">Eligibility</a>
-        <a href="/invest/register/">Register interest</a>
-      </div>
+      {!PRELAUNCH && (
+        <div>
+          <h4>Invest</h4>
+          <a href="/invest/">Overview</a>
+          <a href="/invest/how-it-works/">How it works</a>
+          <a href="/invest/deals/">Example facilities</a>
+          <a href="/invest/calculator/">Return calculator</a>
+          <a href="/invest/eligibility/">Eligibility</a>
+          <a href="/invest/register/">Register interest</a>
+        </div>
+      )}
       <div>
         <h4>Learn</h4>
         <a href="/learn/">Guides</a>

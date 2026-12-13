@@ -379,6 +379,27 @@ false FCA claim.
 `Invest` / `Rates` / `Apply` from the header, and replacing the `/invest/*` pages with a holding
 notice. Both are one commit away and both are needed before the site is promoted.
 
+**Second batch — applied on the same day.** The non-promotional cut is now live in the build:
+
+| Change | Where | Verified |
+|---|---|---|
+| `Invest`, `Rates`, `Apply` removed from header nav; `Contact` added | `components/Header.astro` | nav reads Borrow · Learn · Company · Contact |
+| `Invest` footer column and `Rates and fees` link removed | `components/Footer.astro` | footer columns: Borrow · Learn · Company |
+| "Corporate investors" hero button removed | `client-site.mjs` — `investorHeroBtn()` | hero has one button: "I need finance" |
+| Homepage investor card removed | `client-site.mjs` — `investorCard()` | "Fund a diversified book of business loans" no longer rendered |
+| All 7 `/invest/*` routes render a holding notice | `client-site.mjs` — `pages.investHolding()` + `renderPage()` guard | 7 of 7 pages; **0 target-return figures**; **0 gate divs** |
+| `PRELAUNCH` flag | `client-site.mjs` | one constant restores the full investor journey |
+
+The gate, the return table, the funding-progress bar and the professional-client self-certification
+no longer exist in the served HTML of any page.
+
+**What remains promotional, deliberately:** the borrower product pages and `/rates/` still publish
+indicative rates. That is a lower-risk position than the investor side, because own-account
+business-to-business lending is not a controlled activity for FSMA s.21 — the investor routes were
+the promotions that needed authorisation, and they are gone. The residual exposure is the
+**precision** of the published rates (`0.64%`, `0.69%`, `0.89%`), which reads as a quote rather than
+an illustration. Softening those to ranges is a separate, optional edit.
+
 **Scorecard unchanged in substance.** `noindex` reduces discoverability, not the legal character of
 the communication: the site is still a promotion to anyone with the URL. The scores move only when
 the site either stops inviting (Tier 0 remainder) or becomes licensed (Tier 2).
