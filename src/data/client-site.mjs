@@ -105,7 +105,8 @@ const DOCS={"Business finance (revenue-based, unsecured)":["Photo ID for each di
 const EXCL=["Loans secured on a borrower's main home for personal use","Consumer lending for personal purposes","Businesses in gambling, adult entertainment or weapons","Property with no credible exit","Overseas property","Borrowers with active insolvency proceedings"];
 
 
-const head=(e,t,l)=>`<div class="stack" style="margin-bottom:28px">${e?`<span class="eyebrow">${e}</span>`:""}<h2>${t}</h2>${l?`<p class="lead">${l}</p>`:""}</div>`;
+const head=(e,t,l)=>`<div class="stack" style="margin-bottom:28px">${e?`<span class="eyebrow">${e}</span>`:""}<h1>${t}</h1>${l?`<p class="lead">${l}</p>`:""}</div>`;
+const sect=(e,t,l)=>`<div class="stack" style="margin-bottom:28px">${e?`<span class="eyebrow">${e}</span>`:""}<h2>${t}</h2>${l?`<p class="lead">${l}</p>`:""}</div>`;
 const table=(h,rows)=>`<div class="tw"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td class="${/^[£\d]|%|^from/i.test(String(c))?"n":""}">${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 const cta=(t,s)=>`<section class="s"><div class="cta"><div class="stack" style="gap:8px"><h2>${t}</h2><p>${s}</p></div><div class="row"><a class="btn lg" href="#apply">Start an application</a><a class="btn lg alt" href="#contact">Talk it through</a></div></div></section>`;
 const processHTML=()=>`<div class="grid g2">${STEPS.map((s,i)=>`<div class="step"><b class="n">${i+1}</b><div><h4>${s[0]}</h4><p class="muted small">${s[1]}</p></div></div>`).join("")}</div>`;
@@ -156,11 +157,11 @@ pages.home=()=>`
   <div class="card coral"><div class="big" style="font-size:2.4rem">£500m+<span class="ph">PLACEHOLDER</span></div><p>lent to SMEs and property</p></div>
   <div class="card" style="background:var(--blue);color:var(--blue-ink)"><div class="big" style="font-size:2.4rem">25+ years<span class="ph">PLACEHOLDER</span></div><p>combined experience</p></div>
   <div class="card mint"><div class="big" style="font-size:2.4rem">4.7/5<span class="ph">PLACEHOLDER</span></div><p>borrower feedback</p></div></div></section>
-<section class="s">${head("Borrow","Pick your product.","Each has its own live cost calculator, rate bands and criteria.")}
+<section class="s">${sect("Borrow","Pick your product.","Each has its own live cost calculator, rate bands and criteria.")}
 <div class="grid g3">${PRODUCTS.map((p,i)=>`<a class="card ${["lemon","","mint","","","coral",""][i]||""}" href="#p-${p.id}"><span class="pill">${p.grp}</span><h3 style="margin:12px 0 6px">${p.name}</h3><p class="muted small">${p.tag}</p><p style="margin-top:14px;font-weight:700">${p.cost}</p></a>`).join("")}</div>
 <div class="row" style="margin-top:22px"><a class="btn alt" href="#compare">Compare all products</a><a class="btn alt" href="#rates">See every rate</a></div></section>
-<section class="s">${head("How it works","From enquiry to funds in four steps")}${processHTML()}</section>
-<section class="s">${head("Case studies","How it plays out","Illustrative placeholder cases while real ones are collected.")}<div class="grid g3">${caseCards(3)}</div><p style="margin-top:16px"><a href="#case-studies">All case studies</a></p></section>
+<section class="s">${sect("How it works","From enquiry to funds in four steps")}${processHTML()}</section>
+<section class="s">${sect("Case studies","How it plays out","Illustrative placeholder cases while real ones are collected.")}<div class="grid g3">${caseCards(3)}</div><p style="margin-top:16px"><a href="#case-studies">All case studies</a></p></section>
 <section class="s"><div class="grid g2"><div class="card lemon stack"><span class="eyebrow" style="color:#34344F">For corporate investors</span><h2>Fund a diversified book of business loans</h2><p>We take capital from private corporate investors only, never from consumers. Agreed criteria, loan-level data and direct reporting.</p><a class="btn onlem" href="#invest" style="align-self:flex-start">How investing works</a></div>
 <div class="card stack"><span class="eyebrow">For brokers and platforms</span><h2>Send us a deal, or build us in</h2><p class="muted">Brokers use the same published rates. Platforms can offer funding to their customers through embedded finance.</p><div class="row"><a class="btn alt" href="#apply">Broker route</a><a class="btn alt" href="#p-embedded">Embedded finance</a></div></div></div></section>
 ${cta("Know what you need?","Tell us about it. You will see indicative terms before any commitment.")}`;

@@ -357,7 +357,33 @@ pages.
 
 ---
 
-## 7. Related documents
+---
+
+## 8. Remediation applied — 13 December 2026
+
+The internal, no-permission-needed half of Tier 0 is now in the build. Verified on the built output:
+38 of 38 pages carry `noindex`; 38 of 38 pages now have exactly one `<h1>`; zero pages carry a
+false FCA claim.
+
+| Change | Where | Effect |
+|---|---|---|
+| `noindex, nofollow` on every page | `src/layouts/Base.astro` | Site no longer crawlable; Google cannot cache the placeholder rates |
+| `Disallow: /` | `public/robots.txt` | Sitemap no longer advertised |
+| 23 missing `<h1>`s fixed | `client-site.mjs` — `head()` now emits `<h1>`, new `sect()` emits `<h2>` for homepage section headers | WCAG 2.2 AA 1.3.1 / 2.4.6 |
+| Meta descriptions qualified | 10 page files | A search result can no longer read "Published rates… funded by private corporate investors" without the pre-launch caveat |
+| Schema `FinancialService` → `Organization` | `Base.astro` | No longer asserts a financial-service entity type to search engines; adds `disambiguatingDescription` |
+| Audience statement | `Footer.astro` | Documented exclusion of UAE, DIFC and ADGM persons — the single highest-leverage change for territorial scope |
+| 5 files deleted | `data/site.mjs`, `data/faqs.mjs`, `data/products.mjs`, `components/ApplyForm.astro`, `components/EligibilityGate.astro` | Removes the "is authorised and regulated by the FCA under reference XXXXXX" claim, the "under our FCA permissions" claim, and the superseded retail HNW self-certification gate |
+
+**Not applied, because they change the product rather than correct a defect:** removing
+`Invest` / `Rates` / `Apply` from the header, and replacing the `/invest/*` pages with a holding
+notice. Both are one commit away and both are needed before the site is promoted.
+
+**Scorecard unchanged in substance.** `noindex` reduces discoverability, not the legal character of
+the communication: the site is still a promotion to anyone with the URL. The scores move only when
+the site either stops inviting (Tier 0 remainder) or becomes licensed (Tier 2).
+
+## 9. Related documents
 
 - [`regulatory-uk.md`](./regulatory-uk.md) — UK source analysis
 - [`regulatory-uae.md`](./regulatory-uae.md) — UAE, DIFC and ADGM source analysis

@@ -1,4 +1,5 @@
+# Pre-launch: site is not authorised and not solicitor-approved.
+# Nothing should be indexed until the regulatory disclosure is signed off
+# and the licence / permission question is resolved.
 User-agent: *
-Allow: /
-
-Sitemap: /sitemap-index.xml
+Disallow: /

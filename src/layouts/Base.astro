@@ -9,13 +9,15 @@ const canonical = new URL(Astro.url.pathname, Astro.site || 'https://vantagelend
 
 const schema = {
   '@context': 'https://schema.org',
-  '@type': 'FinancialService',
+  '@type': 'Organization',
   name: BRAND,
   url: canonical,
   telephone: PHONE,
   email: EMAIL,
   address: { '@type': 'PostalAddress', addressLocality: 'London', addressCountry: 'GB' },
   areaServed: 'GB',
+  disambiguatingDescription:
+    'Pre-launch. Not authorised or regulated by the Financial Conduct Authority. Figures shown on this site are illustrative.',
 };
 ---
 
@@ -25,6 +27,12 @@ const schema = {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="description" content={description} />
+    {/*
+      PRE-LAUNCH. The site is not yet authorised or solicitor-approved, so it must not be
+      indexed. Remove this meta tag only when counsel has signed off the regulatory
+      disclosure and the licence/permission question is resolved.
+    */}
+    <meta name="robots" content="noindex, nofollow" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
