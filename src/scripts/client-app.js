@@ -153,9 +153,11 @@ function revealGate(wrap) {
 }
 
 function initGates() {
+  const gates = $$('[data-gate]');
+  if (!gates.length) return; // No gate on this page — do not read/write browser storage.
   let gated = false;
   try { gated = sessionStorage.getItem('gate') === '1'; } catch (e) { /* storage unavailable */ }
-  $$('[data-gate]').forEach((wrap) => {
+  gates.forEach((wrap) => {
     if (gated) revealGate(wrap);
     const form = $('[data-gate-form]', wrap);
     if (!form) return;
